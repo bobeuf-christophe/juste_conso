@@ -2,7 +2,7 @@ import pandas as pd
 
 INPUT_FILE = "cars.csv"
 OUTPUT_FILE = "cars_extract.csv"
-COLUMNS = ["car_name", "model_year", "weight", "horsepower", "cylinders", "mpg"]
+COLUMNS = ["car_name", "model_year", "weight", "horsepower", "displacement", "mpg"]
 
 # Lire le fichier de départ
 cars = pd.read_csv(INPUT_FILE)
@@ -28,6 +28,17 @@ if "weight" in COLUMNS:
 if "mpg" in COLUMNS:
     extract["mpg"] = (235.215 / extract["mpg"]).round(1)
     extract = extract.rename(columns={"mpg": "conso_l100km"})
+
+# Conversion de la cylindrée : pouces cubes -> cm3
+if "displacement" in COLUMNS:
+    extract["displacement"] = (extract["displacement"] * 16.387).round().astype(int)
+    extract = extract.rename(columns={"displacement": "cylinders"})
+
+if "displacement" in COLUMNS:
+    extract = extract.rename(columns={"model_year": "year"})
+
+if "displacement" in COLUMNS:
+    extract = extract.rename(columns={"car_name": "name"})
 
 # Écrire le nouveau fichier
 extract.to_csv(OUTPUT_FILE, index=False)

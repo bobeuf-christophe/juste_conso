@@ -15,7 +15,7 @@ total_error_ai = 0
 
 def show_car():
     car = cars.iloc[index]
-    car_label["text"] = (car["car_name"] + "\n" + str(car["weight"]) + " kg, "
+    car_label["text"] = (car["name"] + "\n" + str(car["weight"]) + " kg, "
                          + str(car["horsepower"]) + " ch, "
                          + str(car["cylinders"]) + " cm3")
 

@@ -24,7 +24,7 @@ def validate():
     global index, score_player, score_ai, total_error_player, total_error_ai
 
     player = read_propositions(entry.get())
-    if player is None:
+    if not player:
         result_label["text"] = "Saisie invalide, entrez un nombre positif."
         return
 
@@ -53,7 +53,6 @@ def validate():
                              + "Votre erreur moyenne : " + str(round(total_error_player / len(cars), 2)) + "\n"
                              + "Erreur moyenne de l'IA : " + str(round(total_error_ai / len(cars), 2)))
         button["state"] = "disabled"
-
 
 window = tk.Tk()
 window.title("La Juste Conso contre l'IA")

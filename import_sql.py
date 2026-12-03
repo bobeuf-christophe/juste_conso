@@ -1,7 +1,7 @@
 import sqlite3
 import pandas as pd
 
-cars = pd.read_csv("cars_extract.csv")
+cars = pd.read_csv("voitures.csv")
 cars.index.name = "id"
 
 conn = sqlite3.connect("cars.db")
